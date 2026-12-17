@@ -100,7 +100,11 @@ def classify(
             reason="No category evidence",
         )
     matched = ", ".join(matched_by_cat.get(label, [])[:5])
-    reason = f"Matched {label.replace('_', ' ')} keywords: {matched}" if matched else f"Matched category {label}"
+    reason = (
+        f"Matched {label.replace('_', ' ')} keywords: {matched}"
+        if matched
+        else f"Matched category {label}"
+    )
     return ClassificationResult(
         label=label,
         confidence=min(0.95, 0.55 + score * 0.1),
@@ -111,15 +115,32 @@ def classify(
 
 def predict_priority(text: str, *, model_version: str = "local-heuristic-v1") -> PriorityResult:
     words = set(_words(text))
-    if words.intersection({"outage", "security", "breach", "all", "everyone", "critical", "emergency"}):
-        label, confidence, reason = "critical", 0.9, "Critical impact or outage/security indicators detected"
-    elif words.intersection({"blocked", "urgent", "production", "down", "cannot", "unable", "asap", "immediately"}):
-        label, confidence, reason = "high", 0.82, "High urgency or blocked workflow indicators detected"
+    if words.intersection(
+        {"outage", "security", "breach", "all", "everyone", "critical", "emergency"}
+    ):
+        label, confidence, reason = (
+            "critical",
+            0.9,
+            "Critical impact or outage/security indicators detected",
+        )
+    elif words.intersection(
+        {"blocked", "urgent", "production", "down", "cannot", "unable", "asap", "immediately"}
+    ):
+        label, confidence, reason = (
+            "high",
+            0.82,
+            "High urgency or blocked workflow indicators detected",
+        )
     elif words.intersection({"slow", "issue", "problem", "error", "failed", "broken", "connect"}):
         label, confidence, reason = "medium", 0.7, "Moderate functional issue indicators detected"
     else:
         label, confidence, reason = "low", 0.58, "No high-severity or urgency indicators detected"
-    return PriorityResult(label=label, confidence=confidence, model_version=model_version, reason=reason)
+    return PriorityResult(
+        label=label,
+        confidence=confidence,
+        model_version=model_version,
+        reason=reason,
+    )
 
 
 def detect_sentiment(text: str, *, model_version: str = "local-heuristic-v1") -> SentimentResult:

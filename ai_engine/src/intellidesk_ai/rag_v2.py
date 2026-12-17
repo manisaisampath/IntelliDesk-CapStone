@@ -1,4 +1,5 @@
-"""RAG V2: Heading-aware chunking, hybrid (vector + BM25) RRF retrieval, reranking, and citation validation."""
+"""RAG V2: Heading-aware chunking, hybrid (vector + BM25) RRF retrieval,
+reranking, and citation validation."""
 
 from __future__ import annotations
 
