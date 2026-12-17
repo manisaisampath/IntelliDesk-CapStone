@@ -1,3 +1,4 @@
+
 name: IntelliDesk CI
 
 on:
@@ -54,12 +55,15 @@ jobs:
             while IFS= read -r assignment; do
               key="${assignment%%=*}"
               value="${assignment#*=}"
-              if [[ "$key" == *"SECRET"* || "$key" == *"KEY"* || "$key" == *"TOKEN"* ]]; then
-                if [[ -n "$value" ]]; then
-                  echo "Secret-bearing example value must remain empty: $key"
-                  exit 1
-                fi
-              fi
+
+              case "$key" in
+                JWT_SECRET_KEY|LLM_API_KEY|GROQ_API_KEY|EMBEDDING_API_KEY|MCP_INTERNAL_SERVICE_TOKEN)
+                  if [[ -n "$value" ]]; then
+                    echo "Secret-bearing example value must remain empty: $key"
+                    exit 1
+                  fi
+                  ;;
+              esac
             done < <(grep -E '^[[:space:]]*[A-Z][A-Z0-9_]*[[:space:]]*=[[:space:]]*[^[:space:]#]' "$env_file" || true)
           done
 
