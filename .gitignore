@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Node / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.parcel-cache/
+.vite/
+dist/
+build/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Generated application and test artifacts
+playwright-report/
+test-results/
+reports/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+data/chroma/
+backend/data/chroma/
+backend/data/
+tmp/
+temp/
+
+# Local knowledge/vector data
+knowledge_data/
+vector_data/
+uploads/
+# Local environment and test artifacts
+.env.local
+.env.*.local
+.nyc_output/
+*.tsbuildinfo
+
+# Local Docker update image
+backend/Dockerfile.update
+
+# Local Docker update image
+backend/Dockerfile.update
