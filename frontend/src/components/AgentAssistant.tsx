@@ -36,10 +36,7 @@ export function AgentAssistant({ ticketId: initialTicketId }: { ticketId?: strin
       const resolvedTicketId = /^\d+$/.test(ticketReference)
         ? (await ticketApi.byNumber(ticketReference)).id
         : ticketReference || undefined;
-      const response = await agentApi.run(
-        request,
-        resolvedTicketId,
-      );
+      const response = await agentApi.run(request, resolvedTicketId);
       setResult(response);
       const data = isRecord(response.result) ? response.result : null;
       setDraft(typeof data?.draft === "string" ? data.draft : "");

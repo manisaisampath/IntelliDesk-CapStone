@@ -523,9 +523,7 @@ export function TicketDetailPage({
             {(manager || role === "administrator") && (
               <div className="assignment-box">
                 <label htmlFor="agent-id">Change assignment</label>
-                <small>
-                  Enter an existing user ID. There is no user directory API yet.
-                </small>
+                <small>Enter an existing user ID. There is no user directory API yet.</small>
                 <input
                   id="agent-id"
                   value={assignee}

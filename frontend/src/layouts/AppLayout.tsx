@@ -24,9 +24,7 @@ export function AppLayout({
       roles: ["customer", "administrator"],
     },
     {
-      label: customer
-        ? "My tickets"
-        : "All tickets",
+      label: customer ? "My tickets" : "All tickets",
       path: "/tickets",
       icon: "▤",
       roles: ["customer", "administrator"],
@@ -111,9 +109,9 @@ export function AppLayout({
                         ? "Knowledge Q&A"
                         : page === "/knowledge"
                           ? "Knowledge management"
-                                : page === "/users"
-                                  ? "User management"
-                                  : "Ticket details"}
+                          : page === "/users"
+                            ? "User management"
+                            : "Ticket details"}
             </b>
           </div>
           <div className="user-menu">

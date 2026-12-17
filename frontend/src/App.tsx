@@ -84,72 +84,69 @@ function Router() {
   const role = primaryRole(user.roles);
   const hasAdminRole = user.roles.includes("administrator");
   const hasSupportRole = hasAdminRole;
-  const canViewTickets = user.roles.some((item) =>
-    ["customer", "administrator"].includes(item),
-  );
+  const canViewTickets = user.roles.some((item) => ["customer", "administrator"].includes(item));
   const ticketMatch = path.match(/^\/tickets\/([^/]+)$/);
-  const content =
-    !canViewTickets ? (
-      <AccessDeniedPage />
-    ) : ticketMatch && canViewTickets ? (
-      <TicketDetailPage
-        id={decodeURIComponent(ticketMatch[1])}
-        role={role}
-        userId={user.id}
-        back={() => navigate("/tickets")}
-      />
-    ) : path === "/new" && role === "customer" ? (
-      <CreateTicketPage
-        back={() => navigate("/")}
-        onCreated={(id) => navigate(`/tickets/${encodeURIComponent(id)}`)}
-      />
-    ) : path === "/tickets" && canViewTickets ? (
-      <TicketsPage
-        role={role}
-        onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
-      />
-    ) : path === "/assistant" && hasSupportRole ? (
-      <section className="page-section">
-        <div className="page-heading">
-          <div>
-            <div className="eyebrow">CONTROLLED MCP TOOLS</div>
-            <h1>Agent assistant</h1>
-            <p>Run a request through the existing allowlisted support tools.</p>
-          </div>
+  const content = !canViewTickets ? (
+    <AccessDeniedPage />
+  ) : ticketMatch && canViewTickets ? (
+    <TicketDetailPage
+      id={decodeURIComponent(ticketMatch[1])}
+      role={role}
+      userId={user.id}
+      back={() => navigate("/tickets")}
+    />
+  ) : path === "/new" && role === "customer" ? (
+    <CreateTicketPage
+      back={() => navigate("/")}
+      onCreated={(id) => navigate(`/tickets/${encodeURIComponent(id)}`)}
+    />
+  ) : path === "/tickets" && canViewTickets ? (
+    <TicketsPage
+      role={role}
+      onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
+    />
+  ) : path === "/assistant" && hasSupportRole ? (
+    <section className="page-section">
+      <div className="page-heading">
+        <div>
+          <div className="eyebrow">CONTROLLED MCP TOOLS</div>
+          <h1>Agent assistant</h1>
+          <p>Run a request through the existing allowlisted support tools.</p>
         </div>
-        <AgentAssistant />
-      </section>
-    ) : path === "/knowledge-ask" && hasSupportRole ? (
-      <KnowledgeAskPage />
-    ) : path === "/knowledge" && hasAdminRole ? (
-      <KnowledgeManagementPage />
-    ) : path === "/users" && hasAdminRole ? (
-      <UsersPage />
-    ) : role === "evaluator" ? (
-      <FutureRolePage role={role} />
-    ) : ticketMatch ||
-      path === "/tickets" ||
-      path === "/new" ||
-      path === "/assistant" ||
-      path === "/knowledge-ask" ||
-      path === "/knowledge" ||
-      path === "/users" ? (
-      <AccessDeniedPage />
-    ) : path === "/" ? (
-      <HomePage
-        tickets={homeTickets}
-        role={role}
-        loading={homeLoading}
-        error={homeError}
-        navigate={navigate}
-        onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
-      />
-    ) : (
-      <TicketsPage
-        role={role}
-        onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
-      />
-    );
+      </div>
+      <AgentAssistant />
+    </section>
+  ) : path === "/knowledge-ask" && hasSupportRole ? (
+    <KnowledgeAskPage />
+  ) : path === "/knowledge" && hasAdminRole ? (
+    <KnowledgeManagementPage />
+  ) : path === "/users" && hasAdminRole ? (
+    <UsersPage />
+  ) : role === "evaluator" ? (
+    <FutureRolePage role={role} />
+  ) : ticketMatch ||
+    path === "/tickets" ||
+    path === "/new" ||
+    path === "/assistant" ||
+    path === "/knowledge-ask" ||
+    path === "/knowledge" ||
+    path === "/users" ? (
+    <AccessDeniedPage />
+  ) : path === "/" ? (
+    <HomePage
+      tickets={homeTickets}
+      role={role}
+      loading={homeLoading}
+      error={homeError}
+      navigate={navigate}
+      onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
+    />
+  ) : (
+    <TicketsPage
+      role={role}
+      onOpen={(ticket) => navigate(`/tickets/${encodeURIComponent(ticket.id)}`)}
+    />
+  );
   if (!user && path !== "/login" && path !== "/register") {
     return <AuthPage register={false} navigate={navigate} onDone={() => navigate(path)} />;
   }
