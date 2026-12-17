@@ -112,10 +112,7 @@ async function mockSession(page: Page, role: TestRole) {
       await route.fulfill({ json: { ...ticket, assigned_agent_id: "synthetic-assignee" } });
       return;
     }
-    if (
-      pathname.endsWith("/tickets/synthetic-ticket") &&
-      request.method() === "PATCH"
-    ) {
+    if (pathname.endsWith("/tickets/synthetic-ticket") && request.method() === "PATCH") {
       await route.fulfill({ json: { ...ticket, priority: "high" } });
       return;
     }
@@ -127,10 +124,7 @@ async function mockSession(page: Page, role: TestRole) {
       await route.fulfill({ json: [] });
       return;
     }
-    if (
-      pathname.endsWith("/tickets/synthetic-ticket") &&
-      request.method() === "GET"
-    ) {
+    if (pathname.endsWith("/tickets/synthetic-ticket") && request.method() === "GET") {
       await route.fulfill({ json: ticket });
       return;
     }
@@ -140,7 +134,9 @@ async function mockSession(page: Page, role: TestRole) {
           items: [ticket],
           total: 1,
           page: 1,
-          page_size: url.searchParams.get("page_size") ? Number(url.searchParams.get("page_size")) : 20,
+          page_size: url.searchParams.get("page_size")
+            ? Number(url.searchParams.get("page_size"))
+            : 20,
         },
       });
       return;
@@ -174,7 +170,9 @@ test("customer registration and login", async ({ page }) => {
   await page.getByLabel("Email address").fill("synthetic@example.com");
   await page.getByLabel("Password").fill("password123");
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page.getByText("Account created. Sign in with your new customer account.")).toBeVisible();
+  await expect(
+    page.getByText("Account created. Sign in with your new customer account."),
+  ).toBeVisible();
 
   await login(page);
   await expect(page.getByRole("heading", { name: "Your support, at a glance." })).toBeVisible();
@@ -209,7 +207,9 @@ test("Administrator can access Agent Assistant", async ({ page }) => {
   await expect(page.getByText(/Requests route only to approved tools/)).toBeVisible();
 });
 
-test("Agent Assistant displays approved tools and renders mocked results safely", async ({ page }) => {
+test("Agent Assistant displays approved tools and renders mocked results safely", async ({
+  page,
+}) => {
   await mockSession(page, "administrator");
   await login(page);
   await page.getByRole("button", { name: "Agent assistant" }).click();
