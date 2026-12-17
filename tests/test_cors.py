@@ -1,6 +1,7 @@
-from backend.app.main import app, with_cors
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+
+from backend.app.main import app, with_cors
 
 
 def test_allowed_frontend_origins_receive_cors_headers() -> None:

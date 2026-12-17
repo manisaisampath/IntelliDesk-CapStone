@@ -1,7 +1,8 @@
 import pytest
-from backend.app.core.database import engine, get_db_session
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from backend.app.core.database import engine, get_db_session
 
 
 @pytest.mark.asyncio

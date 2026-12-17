@@ -265,19 +265,28 @@ def test_vpn_rag_relevance_for_four_vpn_questions() -> None:
             "source_id": "src-vpn",
             "title": "vpn-guide.md",
             "chunk_id": "chunk-auth",
-            "text": "VPN Authentication: Verify SSO credentials, reset MFA token, and confirm directory group membership.",
+            "text": (
+                "VPN Authentication: Verify SSO credentials, reset MFA token, "
+                "and confirm directory group membership."
+            ),
         },
         {
             "source_id": "src-vpn",
             "title": "vpn-guide.md",
             "chunk_id": "chunk-perf",
-            "text": "VPN Performance Troubleshooting: Switch to the nearest gateway, disable split-tunneling conflicts, and check packet loss.",
+            "text": (
+                "VPN Performance Troubleshooting: Switch to the nearest gateway, "
+                "disable split-tunneling conflicts, and check packet loss."
+            ),
         },
         {
             "source_id": "src-vpn",
             "title": "vpn-guide.md",
             "chunk_id": "chunk-esc",
-            "text": "VPN Escalation: Collect client logs, OS version, and timestamp before escalating to network engineering.",
+            "text": (
+                "VPN Escalation: Collect client logs, OS version, and timestamp "
+                "before escalating to network engineering."
+            ),
         },
     ]
 

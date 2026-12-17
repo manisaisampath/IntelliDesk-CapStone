@@ -11,8 +11,8 @@ from backend.app.core.database import get_db_session
 from backend.app.core.security import hash_password
 from backend.app.main import create_app
 from backend.app.models import (
-    AssignmentApproval,
     CANONICAL_ROLE_SEEDS,
+    AssignmentApproval,
     Role,
     Ticket,
     User,
@@ -294,7 +294,9 @@ async def test_agent_assignment_request_creates_pending_proposal_without_reassig
 
 
 @pytest.mark.asyncio
-async def test_agent_assignment_without_agent_id_returns_validation_error(phase7_client, monkeypatch):
+async def test_agent_assignment_without_agent_id_returns_validation_error(
+    phase7_client, monkeypatch
+):
     client, connection = phase7_client
     agent = await create_user(connection, "missing-agent@example.com", "support_agent")
     customer = await create_user(connection, "missing-customer@example.com", "customer")

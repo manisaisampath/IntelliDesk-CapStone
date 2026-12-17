@@ -1,5 +1,10 @@
 import pytest
 import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import event, select
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.pool import StaticPool
+
 from backend.app.core.base import Base
 from backend.app.core.database import get_db_session
 from backend.app.core.security import hash_password
@@ -10,10 +15,6 @@ from backend.app.models import (
     User,
     UserRole,
 )
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy import event, select
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.pool import StaticPool
 
 
 @pytest_asyncio.fixture

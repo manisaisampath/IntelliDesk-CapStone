@@ -3,6 +3,12 @@ from hashlib import sha256
 
 import pytest
 import pytest_asyncio
+from sqlalchemy import event, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.orm import selectinload
+from sqlalchemy.pool import StaticPool
+
 from backend.app.core.base import Base
 from backend.app.models import (
     CANONICAL_ROLE_SEEDS,
@@ -11,11 +17,6 @@ from backend.app.models import (
     User,
     UserRole,
 )
-from sqlalchemy import event, select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.orm import selectinload
-from sqlalchemy.pool import StaticPool
 
 
 @pytest_asyncio.fixture

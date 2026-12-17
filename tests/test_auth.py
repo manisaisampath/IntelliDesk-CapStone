@@ -4,6 +4,12 @@ from datetime import UTC, datetime, timedelta
 import jwt
 import pytest
 import pytest_asyncio
+from fastapi import HTTPException
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import event, select
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.pool import StaticPool
+
 from backend.app.api.deps import require_roles
 from backend.app.core.base import Base
 from backend.app.core.config import settings
@@ -15,11 +21,6 @@ from backend.app.core.security import (
 )
 from backend.app.main import create_app
 from backend.app.models import CANONICAL_ROLE_SEEDS, RefreshSession, Role, User
-from fastapi import HTTPException
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy import event, select
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.pool import StaticPool
 
 
 @pytest_asyncio.fixture
