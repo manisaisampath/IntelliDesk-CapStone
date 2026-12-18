@@ -313,21 +313,7 @@ This project provided practical experience in:
 - Containerizing applications using Docker.
 - Monitoring application performance and AI usage.
 
----
 
-## Author
-
-**Balaga Mani Sai Sampath**
-
-B.Tech – Computer Science and Engineering (AI & ML)
-
-MVGR College of Engineering
-
-**GitHub:** [manisaisampath](https://github.com/manisaisampath)
-
-**Project Repository:** [IntelliDesk – Capstone Project](https://github.com/manisaisampath/IntelliDesk-CapStone)
-
----
 
 <p align="center">
   <strong>IntelliDesk – Making Support Smarter with AI.</strong>
