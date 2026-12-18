@@ -1,101 +1,334 @@
-# IntelliDesk
+# IntelliDesk – AI-Powered Intelligent Support Ticket Management System
 
-IntelliDesk is a support-ticket platform for the FS11 and AI11 capstone requirements. The repository now includes the Phase 2 identity API, Phase 3 ticket-management API, and a Phase 4 responsive React frontend for their current contracts. AI, RAG, MCP, knowledge administration, and dedicated evaluator/administrator tools remain future work.
+<p align="center">
+  <strong>An AI-powered platform for intelligent support ticket management, knowledge assistance, and automated workflows.</strong>
+</p>
 
-## Project documentation
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" />
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript" />
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker" />
+  <img src="https://img.shields.io/badge/AI-RAG%20%7C%20MCP-purple" />
+</p>
 
-- [Project specification](docs/PROJECT_SPEC.md)
-- [Phase decisions](docs/DECISIONS.md)
-- [System architecture](docs/ARCHITECTURE.md)
-- [Database design](docs/DATABASE_DESIGN.md)
-- [API design](docs/API_DESIGN.md)
-- [Development plan](docs/DEVELOPMENT_PLAN.md)
+---
 
-## Frontend setup
+## Overview
 
-The frontend uses the existing React 19, TypeScript, and Vite dependencies. From `frontend/`:
+IntelliDesk is an AI-powered support ticket management platform that simplifies customer support operations through intelligent automation and knowledge retrieval.
 
-```powershell
-Copy-Item .env.example .env.local
-npm run dev
+Traditional support systems often require manual ticket categorization, prioritization, troubleshooting, and response preparation. IntelliDesk addresses these challenges by combining Artificial Intelligence, Retrieval-Augmented Generation (RAG), semantic search, and Model Context Protocol (MCP) tools into a unified application.
+
+The platform enables customers to create and track support tickets while administrators can manage tickets and use AI-powered tools to retrieve knowledge, find similar resolved tickets, and generate customer response drafts.
+
+## Key Features
+
+### 1. Intelligent Ticket Management
+- Create and manage support tickets.
+- Track ticket status and updates.
+- Organize tickets for easier support management.
+- Role-based access for customers and administrators.
+
+### 2. AI-Powered Ticket Analysis
+- Automated ticket classification.
+- Priority prediction.
+- Sentiment analysis.
+- AI-assisted ticket summarization.
+
+### 3. RAG-Based Knowledge Assistant
+- Retrieves relevant information from indexed knowledge documents.
+- Uses semantic search to find relevant troubleshooting content.
+- Generates context-aware answers using retrieved information.
+- Provides source citations to support generated answers.
+- Supports fallback handling when reliable information is unavailable.
+
+### 4. Semantic Similar Ticket Search
+- Finds similar previously resolved support tickets.
+- Uses embeddings and vector similarity.
+- Helps administrators identify relevant solutions from historical tickets.
+
+### 5. MCP-Based AI Agent
+- Integrates Model Context Protocol (MCP) tools.
+- Enables controlled tool-based ticket operations.
+- Retrieves ticket information and similar resolved tickets.
+- Supports AI-generated customer response drafts.
+- Uses restricted tools and authorization checks.
+
+### 6. AI Response Drafting
+- Generates professional customer response drafts.
+- Allows administrators to review and edit generated responses.
+- Does not automatically send AI-generated replies.
+
+### 7. Security and Access Control
+- Authentication and role-based authorization.
+- Restricted access to administrative AI functionality.
+- Controlled MCP tool execution.
+- Validation of AI-generated structured outputs.
+- Protection against untrusted instructions in retrieved content.
+- Human review before using generated response drafts.
+
+### 8. Monitoring and Observability
+- System health monitoring.
+- API request and error tracking.
+- AI request and latency monitoring.
+- Token usage tracking when telemetry is available.
+- Administrative monitoring dashboard.
+
+---
+
+## System Architecture
+
+IntelliDesk follows a modular architecture that connects the frontend, backend, AI engine, and storage components.
+
+**High-level workflow:**
+
+1. Customers interact with the React frontend to create and track tickets.
+2. The FastAPI backend handles authentication, ticket operations, and business logic.
+3. The AI engine performs classification, sentiment analysis, retrieval, and response generation.
+4. The RAG pipeline retrieves relevant knowledge using embeddings and vector search.
+5. MCP tools allow the AI agent to interact with approved application functionality.
+6. Database and vector storage maintain application and retrieval data.
+7. Monitoring components track application and AI activity.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| Database | SQLite, SQLAlchemy, Alembic |
+| AI/LLM | Groq API |
+| Embeddings | Sentence Transformers – MiniLM |
+| Vector Database | ChromaDB |
+| AI Architecture | RAG, MCP, Semantic Search |
+| Authentication | JWT |
+| Containerization | Docker, Docker Compose |
+| Backend Testing | Pytest |
+| Frontend Testing | Vitest |
+| End-to-End Testing | Playwright |
+| Code Quality | Ruff, ESLint |
+| CI/CD | GitHub Actions |
+
+---
+
+## Project Structure
+
+```text
+IntelliDesk/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py
+│   └── alembic/
+│
+├── ai_engine/
+│   ├── evaluation/
+│   ├── embeddings/
+│   ├── rag/
+│   └── tests/
+│
+├── tests/
+│
+├── docs/
+│
+├── scripts/
+│
+├── docker-compose.yml
+├── .env.example
+├── AI_USAGE_LOG.md
+└── README.md
 ```
 
-Set `VITE_API_BASE_URL` in `.env.local` to the backend API root. The default is `http://localhost:8000/api/v1`. Vite variables are public browser configuration; do not put secrets in them. The API must allow the frontend origin through its CORS configuration.
+*The structure above represents the main project components; individual files may vary across development versions.*
 
-Frontend checks available in `frontend/` are `npm run lint`, `npm run format:check`, `npm test`, and `npm run build`. No additional frontend packages are required.
+---
 
-## Supported frontend roles and workflows
+## Getting Started
 
-- **Customer:** register, sign in, create tickets, search/filter/paginate own tickets, view ticket details and customer-visible conversation, and send customer-visible replies.
-- **Support Agent:** view the backend-authorized ticket list scoped with `assigned_to_me`, inspect tickets, send replies or internal notes, change status/priority where permitted, and view audit history when authorized.
-- **Support Manager:** inspect the permitted queue, manage ticket status/priority, assign or unassign, and view audit history when authorized. Since there is no agent-directory API, assignment requires an existing support agent ID entered by the manager.
-- **Administrator and Evaluator:** authenticated role-aware landing pages only. Dedicated administration and evaluation APIs are not implemented.
+Follow these steps to run IntelliDesk locally.
 
-Backend authorization remains authoritative. The customer UI filters out internal notes even if a response unexpectedly includes them. No AI, RAG, embedding, MCP, or fabricated administrative API is called.
+### Prerequisites
 
-## Authentication and browser session limitation
+Install the following:
 
-The backend returns access and refresh tokens in JSON. This frontend keeps them in memory, rotates the refresh token after a `401`, and revokes the active refresh session on logout. Tokens are not written to localStorage or sessionStorage. Reloading the browser clears the in-memory session and requires the user to sign in again. The backend does not currently provide an HttpOnly-cookie session flow.
+- Git
+- Docker Desktop
+- Docker Compose
+- Groq API key
 
-## Backend setup
+### 1. Clone the Repository
 
-The application database is local SQLite. The configured development URL is `sqlite+aiosqlite:///./data/intellidesk.db`; database files are excluded from Git. Authentication uses a configurable 15-minute JWT access-token lifetime and refresh sessions. Set `JWT_SECRET_KEY` to a strong local secret before non-test use. From `backend/`, apply migrations with `alembic upgrade head` before using registration, login, or tickets.
-
-Backend checks include Ruff and Pytest. Use public or synthetic ticket data only.
-
-## AI engine foundation and Phase 6 AI features
-
-Phase 5 adds a provider-independent, dependency-light AI foundation under `ai_engine/`. Phase 6 adds offline-safe classification, priority, sentiment, structured summaries, cited active-source knowledge retrieval, similar resolved-ticket suggestions, and editable response drafts through authorized `/api/v1/tickets/{id}/ai/*` routes. Optional Phase 6 extras enable Groq, MiniLM, ChromaDB, and PDF parsing through `GROQ_API_KEY`, `GROQ_MODEL`, `EMBEDDING_MODEL`, and `CHROMA_PERSIST_DIRECTORY`. These features never auto-send drafts or overwrite human priority. See [the AI engine README](ai_engine/README.md).
-
-## Phase 6 verification summary
-
-The synthetic evaluation report is [docs/PHASE6_EVALUATION_REPORT.md](docs/PHASE6_EVALUATION_REPORT.md).
-Backend: 27 tests passed. AI engine: 18 tests passed. Frontend: lint, format check,
-build, and 9 tests passed. Groq live structured output passed with `openai/gpt-oss-120b`,
-the MiniLM probe produced 384-dimensional finite vectors, ChromaDB persistence passed,
-and synthetic PDF text extraction passed. No live browser verification was performed.
-
-Use only synthetic data for Phase 6 verification. Privileged test users must be
-created locally with existing role seeding or the development utility; do not
-create privileged accounts automatically.
-
-## Phase 7 MCP and approval workflow
-
-Phase 7 adds a separate MCP server, bounded tool allowlist, controlled agent
-endpoint, database-backed assignment proposals, manager approval/rejection,
-auditing, and frontend approval controls. Run and test it only with synthetic
-users and tickets.
-
-Set `MCP_INTERNAL_SERVICE_TOKEN` to a local random secret before starting the
-MCP server. It must be supplied only to the server and internal tool caller,
-never to browser code.
-
-```powershell
-cd C:\IntelliDesk_Codex_Test\backend
-$env:MCP_INTERNAL_SERVICE_TOKEN = "<random-local-service-secret>"
-..\.venv\Scripts\python.exe mcp_server.py
+```bash
+git clone https://github.com/manisaisampath/IntelliDesk-CapStone.git
 ```
 
-See [docs/MCP_PHASE7.md](docs/MCP_PHASE7.md) for tool permissions and approval
-lifecycle. Live privileged accounts must be configured manually; this project
-does not create them automatically.
+### 2. Navigate to the Project
 
-## Docker deployment
+```bash
+cd IntelliDesk-CapStone
+```
 
-The project includes production backend/frontend Dockerfiles and
-[docker-compose.yml](docker-compose.yml). The backend entrypoint applies
-Alembic migrations before Uvicorn starts. SQLite and ChromaDB persist through
-the `backend/data` bind mount.
+### 3. Configure Environment Variables
 
-See [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) for environment
-configuration, backup/restore, health checks, MCP startup, and limitations.
+Create a `.env` file using the example configuration:
 
-## Phase 8 quality and testing
+```bash
+cp .env.example .env
+```
 
-Phase 8 adds deterministic AI evaluation, backend coverage reporting,
-Playwright journeys, structured API/MCP observability, performance benchmarks,
-security reporting, and CI quality gates.
+Add the required environment variables and configure your Groq API key.
 
-See [the testing guide](docs/TESTING_GUIDE.md),
-[the Phase 8 evaluation report](docs/PHASE8_EVALUATION_REPORT.md), and
-[the Phase 8 security report](docs/PHASE8_SECURITY_REPORT.md).
+**Never commit your `.env` file or expose API keys publicly.**
+
+### 4. Start the Application
+
+Ensure Docker Desktop is running, then execute:
+
+```bash
+docker compose up --build -d
+```
+
+### 5. Verify the Containers
+
+```bash
+docker compose ps
+```
+
+### 6. Access the Application
+
+| Component | URL |
+|---|---|
+| Frontend | http://localhost:8080 |
+| Backend API | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+---
+
+## AI and RAG Workflow
+
+The RAG pipeline enables IntelliDesk to answer support-related questions using relevant knowledge documents.
+
+**Workflow:**
+
+1. Knowledge documents are processed and divided into chunks.
+2. MiniLM generates vector embeddings.
+3. Embeddings are stored in ChromaDB.
+4. A user query is converted into an embedding.
+5. Relevant chunks are retrieved using vector similarity.
+6. Hybrid reranking improves candidate ordering.
+7. Retrieved context is passed to the LLM.
+8. The generated response includes supporting citations where available.
+
+The MCP agent complements this pipeline by using approved tools to retrieve ticket information and prepare response drafts.
+
+---
+
+## Testing and Quality Assurance
+
+IntelliDesk uses multiple testing approaches to improve reliability.
+
+- **Pytest:** Backend and AI engine unit and integration testing.
+- **Vitest:** Frontend component and logic testing.
+- **Playwright:** End-to-end application workflow testing.
+- **Ruff:** Python linting and code quality.
+- **ESLint:** Frontend code quality.
+- **GitHub Actions:** Automated CI checks.
+
+Evaluation scripts are also included for AI classification and RAG retrieval experiments.
+
+Evaluation results should be interpreted alongside dataset size, ground-truth quality, and test limitations.
+
+---
+
+## Security Considerations
+
+Security is an important part of IntelliDesk.
+
+- Authentication and role-based access control.
+- Restricted administrative operations.
+- Controlled MCP tool permissions.
+- Structured output validation.
+- Untrusted-context handling in RAG prompts.
+- Secret-safe logging practices.
+- Human review of AI-generated response drafts.
+
+AI-generated information should be reviewed before being used in customer support operations.
+
+---
+
+## Current Scope and Future Enhancements
+
+### Current Implementation
+- Customer and administrator workflows.
+- Intelligent ticket analysis.
+- RAG-based knowledge assistance.
+- Semantic similar-ticket retrieval.
+- MCP-based agent functionality.
+- AI response drafting.
+- Monitoring dashboard.
+- Docker-based application deployment.
+- Automated testing and CI checks.
+
+### Future Enhancements
+- Real-time customer support chat.
+- Email notification integration.
+- Customer feedback and response ratings.
+- Expanded production evaluation datasets.
+- Improved RAG retrieval and abstention evaluation.
+- Advanced analytics and reporting.
+
+---
+
+## Learning Outcomes
+
+This project provided practical experience in:
+
+- Building full-stack applications.
+- Developing REST APIs using FastAPI.
+- Integrating LLMs into real-world applications.
+- Implementing Retrieval-Augmented Generation.
+- Working with vector databases and embeddings.
+- Developing tool-using AI agents with MCP.
+- Implementing authentication and authorization.
+- Testing AI-powered applications.
+- Containerizing applications using Docker.
+- Monitoring application performance and AI usage.
+
+---
+
+## Author
+
+**Balaga Mani Sai Sampath**
+
+B.Tech – Computer Science and Engineering (AI & ML)
+
+MVGR College of Engineering
+
+**GitHub:** [manisaisampath](https://github.com/manisaisampath)
+
+**Project Repository:** [IntelliDesk – Capstone Project](https://github.com/manisaisampath/IntelliDesk-CapStone)
+
+---
+
+<p align="center">
+  <strong>IntelliDesk – Making Support Smarter with AI.</strong>
+</p>
